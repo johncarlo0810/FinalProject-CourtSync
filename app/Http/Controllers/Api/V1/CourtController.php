@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Http\Filters\V1\CourtFilter;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\V1\CourtResource;
 use Illuminate\Http\Request;
@@ -12,14 +13,12 @@ class CourtController extends APIController
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(CourtFilter $filters)
     {
         //
-        if ($this->include('author')) {
-            return CourtResource::collection(Court::with('author')->paginate());
-        }
-
-        return CourtResource::collection(Court::paginate());
+        return CourtResource::collection(
+            Court::filter($filters)->paginate()
+        );
     }
 
     /**
