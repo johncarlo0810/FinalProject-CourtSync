@@ -18,5 +18,6 @@ Route::middleware('auth:api')->group(function () {
         Route::post('refresh', [AuthController::class, 'refresh']);
     });
 
-    Route::apiResource('courts', CourtController::class)->only(['index']);
+    // GET /courts (list) and GET /courts/{court} (one court)
+    Route::apiResource('courts', CourtController::class)->only(['index', 'show']);
 });

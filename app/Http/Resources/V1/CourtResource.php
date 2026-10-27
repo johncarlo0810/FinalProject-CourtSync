@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Http\Resources\V1;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class CourtResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+         return [
+            // What kind of object this is
+            'type' => 'court',
+            'id' => $this->id,
+            // The court's own fields, renamed to camelCase for the client
+            'attributes' => [
+                'name' => $this->name,
+                'sport' => $this->sport,
+                'description' => $this->description,
+                'status' => $this->status,
+                'createdAt' => $this->created_at,
+                'updatedAt' => $this->updated_at,
+            ],
+            // Related objects: for now only the id of the author
+            'relationships' => [
+                'author' => [
+                    'data' => [
+                        'type' => 'user',
+                        'id' => $this->user_id,
+                    ],
+                ],
+            ],
+            // Link to this court
+            'links' => [
+                'self' => route('courts.show', ['court' => $this->id]),
+            ],
+        ];
+    }
+}

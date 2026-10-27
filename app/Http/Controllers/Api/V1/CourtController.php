@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\V1\CourtResource;
 use Illuminate\Http\Request;
 use App\Models\Court;  
 
@@ -14,7 +15,7 @@ class CourtController extends Controller
     public function index()
     {
         //
-        return Court::all();
+        return CourtResource::collection(Court::paginate());
     }
 
     /**
@@ -28,9 +29,10 @@ class CourtController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Court $court)
     {
         //
+        return new CourtResource($court);
     }
 
     /**
