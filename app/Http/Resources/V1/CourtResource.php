@@ -45,6 +45,8 @@ class CourtResource extends JsonResource
                     ],
                 ],
             ],
+            // The author object, present only when requested with ?include=author
+            'includes' => new UserResource($this->whenLoaded('author')),
             // Link to this court
             'links' => [
                 'self' => route('courts.show', ['court' => $this->id]),

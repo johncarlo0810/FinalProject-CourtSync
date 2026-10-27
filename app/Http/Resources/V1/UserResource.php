@@ -25,6 +25,8 @@ class UserResource extends JsonResource
                     'updatedAt' => $this->updated_at,
                 ]),
             ],
+            // The courts array, present only when requested with ?include=courts
+            'includes' => CourtResource::collection($this->whenLoaded('courts')),
             // Link to this user
             'links' => [
                 'self' => route('authors.show', ['author' => $this->id]),

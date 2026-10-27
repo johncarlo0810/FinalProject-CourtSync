@@ -7,7 +7,7 @@ use App\Http\Resources\V1\CourtResource;
 use Illuminate\Http\Request;
 use App\Models\Court;  
 
-class CourtController extends Controller
+class CourtController extends APIController
 {
     /**
      * Display a listing of the resource.
@@ -15,6 +15,10 @@ class CourtController extends Controller
     public function index()
     {
         //
+        if ($this->include('author')) {
+            return CourtResource::collection(Court::with('author')->paginate());
+        }
+
         return CourtResource::collection(Court::paginate());
     }
 
@@ -32,6 +36,10 @@ class CourtController extends Controller
     public function show(Court $court)
     {
         //
+        if ($this->include('author')) {
+            return new CourtResource($court->load('author'));
+        }
+
         return new CourtResource($court);
     }
 

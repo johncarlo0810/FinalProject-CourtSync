@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
 
-class AuthorsController extends Controller
+class AuthorsController extends APIController
 {
     /**
      * Display a listing of the resource.
@@ -15,6 +15,10 @@ class AuthorsController extends Controller
     public function index()
     {
         //
+         if ($this->include('courts')) {
+            return UserResource::collection(User::has('courts')->with('courts')->paginate());
+        }
+
         return UserResource::collection(User::has('courts')->paginate());
     }
 
@@ -32,6 +36,10 @@ class AuthorsController extends Controller
     public function show(User $author)
     {
         //
+        if ($this->include('courts')) {
+            return new UserResource($author->load('courts'));
+        }
+
         return new UserResource($author);
     }
 
