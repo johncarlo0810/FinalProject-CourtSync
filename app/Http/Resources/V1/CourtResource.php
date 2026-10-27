@@ -5,16 +5,17 @@ namespace App\Http\Resources\V1;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * Transforms a Court model into the JSON structure our API returns.
+ */
 class CourtResource extends JsonResource
 {
     /**
-     * Transform the resource into an array.
-     *
-     * @return array<string, mixed>
+     * Build the array that becomes the JSON response.
      */
     public function toArray(Request $request): array
     {
-         return [
+        return [
             // What kind of object this is
             'type' => 'court',
             'id' => $this->id,
@@ -22,7 +23,11 @@ class CourtResource extends JsonResource
             'attributes' => [
                 'name' => $this->name,
                 'sport' => $this->sport,
-                'description' => $this->description,
+                // Shown on the detail page only: hidden on the list endpoints
+                'description' => $this->when(
+                    ! $request->routeIs(['courts.index', 'authors.courts.*']),
+                    $this->description
+                ),
                 'status' => $this->status,
                 'createdAt' => $this->created_at,
                 'updatedAt' => $this->updated_at,
@@ -33,6 +38,10 @@ class CourtResource extends JsonResource
                     'data' => [
                         'type' => 'user',
                         'id' => $this->user_id,
+                    ],
+                    // Link to the author's own endpoint
+                    'links' => [
+                        'self' => route('authors.show', ['author' => $this->user_id]),
                     ],
                 ],
             ],
