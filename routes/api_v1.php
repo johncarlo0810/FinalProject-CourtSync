@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\AuthorCourtsController;
 use App\Http\Controllers\Api\V1\AuthorsController;
 use App\Http\Controllers\Api\V1\CourtController;
 use Illuminate\Support\Facades\Route;
@@ -24,5 +25,8 @@ Route::middleware('auth:api')->group(function () {
 
     // Authors are read only: list and show
     Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
+
+    // Courts of one author: GET /authors/{author}/courts
+    Route::apiResource('authors.courts', AuthorCourtsController::class)->only(['index']);
 });
 
