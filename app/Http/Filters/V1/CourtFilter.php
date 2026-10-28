@@ -4,6 +4,15 @@ namespace App\Http\Filters\V1;
 
 class CourtFilter extends QueryFilter
 {
+    // The columns clients may sort courts by
+    protected array $sortable = [
+        'name',
+        'sport',
+        'status',
+        'createdAt' => 'created_at',
+        'updatedAt' => 'updated_at',
+    ];
+    
     public function createdAt($value)
     {
         $dates = explode(',', $value);
