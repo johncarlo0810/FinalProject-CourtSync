@@ -57,8 +57,10 @@ class CourtController extends APIController
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Court $court)
     {
-        //
+        $court->delete();
+
+        return $this->ok('Court successfully deleted');
     }
 }
