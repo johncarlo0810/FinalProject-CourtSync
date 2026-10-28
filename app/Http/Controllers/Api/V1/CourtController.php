@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Filters\V1\CourtFilter;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\V1\CourtResource;
+use App\Http\Requests\Api\V1\StoreCourtRequest;
 use Illuminate\Http\Request;
 use App\Models\Court;  
 
@@ -24,9 +25,12 @@ class CourtController extends APIController
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreCourtRequest $request)
     {
-        //
+         // mappedAttributes() converts the nested JSON into database columns
+        return new CourtResource(
+            Court::create($request->mappedAttributes())
+        );
     }
 
     /**

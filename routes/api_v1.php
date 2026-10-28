@@ -21,7 +21,7 @@ Route::middleware('auth:api')->group(function () {
     });
 
     // GET /courts (list) and GET /courts/{court} (one court)
-    Route::apiResource('courts', CourtController::class)->only(['index', 'show']);
+Route::apiResource('courts', CourtController::class)->only(['index', 'show', 'store']);
 
     // Authors are read only: list and show
     Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
