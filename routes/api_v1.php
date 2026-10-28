@@ -23,6 +23,9 @@ Route::middleware('auth:api')->group(function () {
     // GET /courts (list) and GET /courts/{court} (one court)
     Route::apiResource('courts', CourtController::class)->only(['index', 'show', 'store', 'destroy']);
 
+    // PUT replaces the whole court (our own method name: replace)
+    Route::put('courts/{court}', [CourtController::class, 'replace']);
+
     // Authors are read only: list and show
     Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
 

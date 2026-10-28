@@ -6,6 +6,7 @@ use App\Http\Filters\V1\CourtFilter;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\V1\CourtResource;
 use App\Http\Requests\Api\V1\StoreCourtRequest;
+use App\Http\Requests\Api\V1\ReplaceCourtRequest;
 use Illuminate\Http\Request;
 use App\Models\Court;  
 
@@ -62,5 +63,16 @@ class CourtController extends APIController
         $court->delete();
 
         return $this->ok('Court successfully deleted');
+    }
+
+     /**
+     * PUT /api/v1/courts/{court}
+     * Replaces the whole court: every field must be sent (see ReplaceCourtRequest).
+     */
+    public function replace(ReplaceCourtRequest $request, Court $court)
+    {
+        $court->update($request->mappedAttributes());
+
+        return new CourtResource($court);
     }
 }
