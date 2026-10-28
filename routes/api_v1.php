@@ -26,6 +26,9 @@ Route::middleware('auth:api')->group(function () {
     // PUT replaces the whole court (our own method name: replace)
     Route::put('courts/{court}', [CourtController::class, 'replace']);
 
+    // PATCH changes only the fields that were sent
+    Route::patch('courts/{court}', [CourtController::class, 'update']);
+
     // Authors are read only: list and show
     Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
 

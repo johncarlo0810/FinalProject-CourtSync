@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\V1\CourtResource;
 use App\Http\Requests\Api\V1\StoreCourtRequest;
 use App\Http\Requests\Api\V1\ReplaceCourtRequest;
+use App\Http\Requests\Api\V1\UpdateCourtRequest;
 use Illuminate\Http\Request;
 use App\Models\Court;  
 
@@ -50,9 +51,12 @@ class CourtController extends APIController
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateCourtRequest $request, Court $court)
     {
-        //
+        // mappedAttributes() returns only the keys present in the request
+        $court->update($request->mappedAttributes());
+
+        return new CourtResource($court);
     }
 
     /**
