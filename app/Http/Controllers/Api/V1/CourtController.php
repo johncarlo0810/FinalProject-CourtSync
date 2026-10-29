@@ -29,10 +29,14 @@ class CourtController extends APIController
      */
     public function store(StoreCourtRequest $request)
     {
-         // mappedAttributes() converts the nested JSON into database columns
-        return new CourtResource(
-            Court::create($request->mappedAttributes())
-        );
+        // Ask CourtPolicy::store() (checks the ability stored in the token)
+        if ($this->isAble('store', Court::class)) {
+            return new CourtResource(
+                Court::create($request->mappedAttributes())
+            );
+        }
+
+        return $this->notAuthorized('You are not authorized to create that resource.');
     }
 
     /**
@@ -68,9 +72,13 @@ class CourtController extends APIController
      */
     public function destroy(Court $court)
     {
-        $court->delete();
+         if ($this->isAble('delete', $court)) {
+            $court->delete();
 
-        return $this->ok('Court successfully deleted');
+            return $this->ok('Court successfully deleted');
+        }
+
+        return $this->notAuthorized('You are not authorized to delete that resource.');
     }
 
      /**
@@ -79,8 +87,12 @@ class CourtController extends APIController
      */
     public function replace(ReplaceCourtRequest $request, Court $court)
     {
-        $court->update($request->mappedAttributes());
+         if ($this->isAble('replace', $court)) {
+            $court->update($request->mappedAttributes());
 
-        return new CourtResource($court);
+            return new CourtResource($court);
+        }
+
+        return $this->notAuthorized('You are not authorized to replace that resource.');
     }
 }
