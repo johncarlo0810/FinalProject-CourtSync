@@ -53,10 +53,14 @@ class CourtController extends APIController
      */
     public function update(UpdateCourtRequest $request, Court $court)
     {
-        // mappedAttributes() returns only the keys present in the request
-        $court->update($request->mappedAttributes());
+        // Ask CourtPolicy::update() (only the owner may, for now)
+        if ($this->isAble('update', $court)) {
+            $court->update($request->mappedAttributes());
 
-        return new CourtResource($court);
+            return new CourtResource($court);
+        }
+
+        return $this->notAuthorized('You are not authorized to update that resource.');
     }
 
     /**
