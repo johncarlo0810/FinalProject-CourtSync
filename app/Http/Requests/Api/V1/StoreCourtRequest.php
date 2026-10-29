@@ -2,13 +2,15 @@
 
 namespace App\Http\Requests\Api\V1;
 
+use App\Permissions\V1\Abilities;
+
 /**
  * Validates the body of POST /courts and POST /authors/{author}/courts.
  */
 class StoreCourtRequest extends BaseCourtRequest
 {
     /**
-     * Who may send this request is decided later by CourtPolicy (Step 19),
+     * Who may send this request is decided by CourtPolicy,
      * so this class always allows it.
      */
     public function authorize(): bool
@@ -27,7 +29,7 @@ class StoreCourtRequest extends BaseCourtRequest
             ? 'data.relationships.author.data.id'
             : 'author';
 
-        return [
+        $rules = [
             'data' => 'required|array',
             'data.attributes' => 'required|array',
             'data.attributes.name' => 'required|string',
@@ -36,6 +38,16 @@ class StoreCourtRequest extends BaseCourtRequest
             'data.attributes.status' => 'required|string|in:available,closed,maintenance',
             $authorIdAttr => 'required|integer|exists:users,id',
         ];
+
+        // A user who may only create their own courts must be the author:
+        // size:5 means the id must equal 5, the logged-in user's id.
+        $user = $this->user();
+
+        if ($user->tokenCan(Abilities::CreateOwnCourt)) {
+            $rules[$authorIdAttr] .= '|size:' . $user->id;
+        }
+
+        return $rules;
     }
 
     /**
