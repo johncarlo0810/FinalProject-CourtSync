@@ -6,6 +6,8 @@ use Illuminate\Support\ServiceProvider;
 use App\Models\Court;
 use App\Policies\V1\CourtPolicy;
 use Illuminate\Support\Facades\Gate;
+use App\Models\User;
+use App\Policies\V1\UserPolicy;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,7 +24,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Court models are protected by CourtPolicy
-        Gate::policy(Court::class, CourtPolicy::class);
+        // User models are protected by UserPolicy
+        Gate::policy(User::class, UserPolicy::class);
     }
 }
