@@ -24,7 +24,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // User models are protected by UserPolicy
+        Gate::policy(Court::class, CourtPolicy::class);
         Gate::policy(User::class, UserPolicy::class);
     }
 }

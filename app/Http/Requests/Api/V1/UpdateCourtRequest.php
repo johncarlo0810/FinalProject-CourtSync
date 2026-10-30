@@ -15,7 +15,7 @@ class UpdateCourtRequest extends BaseCourtRequest
     }
 
     /**
-     * Validation rules for updating a court.
+     * Validation rules for updating a court (deny by default).
      */
     public function rules(): array
     {
@@ -24,12 +24,13 @@ class UpdateCourtRequest extends BaseCourtRequest
             'data.attributes.sport' => 'sometimes|string',
             'data.attributes.description' => 'sometimes|string',
             'data.attributes.status' => 'sometimes|string|in:available,closed,maintenance',
-            'data.relationships.author.data.id' => 'sometimes|integer|exists:users,id',
+            // Default: nobody may change the author
+            'data.relationships.author.data.id' => 'prohibited',
         ];
 
-        // Users who may only update their own courts cannot change the author
-        if ($this->user()->tokenCan(Abilities::UpdateOwnCourt)) {
-            $rules['data.relationships.author.data.id'] = 'prohibited';
+        // Only the broad ability lifts the restriction (managers)
+        if ($this->user()->tokenCan(Abilities::UpdateCourt)) {
+            $rules['data.relationships.author.data.id'] = 'sometimes|integer|exists:users,id';
         }
 
         return $rules;

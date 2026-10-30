@@ -19,7 +19,7 @@ class StoreCourtRequest extends BaseCourtRequest
     }
 
     /**
-     * Validation rules for creating a court.
+     * Validation rules for creating a court (deny by default).
      */
     public function rules(): array
     {
@@ -29,6 +29,9 @@ class StoreCourtRequest extends BaseCourtRequest
             ? 'data.relationships.author.data.id'
             : 'author';
 
+        $user = $this->user();
+        $authorRule = 'required|integer|exists:users,id';
+
         $rules = [
             'data' => 'required|array',
             'data.attributes' => 'required|array',
@@ -36,15 +39,13 @@ class StoreCourtRequest extends BaseCourtRequest
             'data.attributes.sport' => 'required|string',
             'data.attributes.description' => 'required|string',
             'data.attributes.status' => 'required|string|in:available,closed,maintenance',
-            $authorIdAttr => 'required|integer|exists:users,id',
+            // Default: the author must be the logged-in user
+            $authorIdAttr => $authorRule . '|size:' . $user->id,
         ];
 
-        // A user who may only create their own courts must be the author:
-        // size:5 means the id must equal 5, the logged-in user's id.
-        $user = $this->user();
-
-        if ($user->tokenCan(Abilities::CreateOwnCourt)) {
-            $rules[$authorIdAttr] .= '|size:' . $user->id;
+        // Only the broad ability lifts the restriction (managers)
+        if ($user->tokenCan(Abilities::CreateCourt)) {
+            $rules[$authorIdAttr] = $authorRule;
         }
 
         return $rules;
