@@ -32,7 +32,15 @@ Route::middleware('auth:api')->group(function () {
     // Authors are read only: list and show
     Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
 
-    // Courts of one author: GET /authors/{author}/courts
-    Route::apiResource('authors.courts', AuthorCourtsController::class)->only(['index']);
+        // Courts of one author: GET /authors/{author}/courts
+    Route::apiResource('authors.courts', AuthorCourtsController::class)
+        ->only(['index', 'store', 'destroy'])
+        ->scoped(); // the court must belong to the author in the URL (otherwise 404)
+
+    // PUT and PATCH use our own method names, so they are registered by hand
+    Route::put('authors/{author}/courts/{court}', [AuthorCourtsController::class, 'replace'])
+        ->scopeBindings();
+    Route::patch('authors/{author}/courts/{court}', [AuthorCourtsController::class, 'update'])
+        ->scopeBindings();
 });
 
