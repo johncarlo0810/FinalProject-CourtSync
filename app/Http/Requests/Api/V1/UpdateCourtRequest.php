@@ -16,6 +16,7 @@ class UpdateCourtRequest extends BaseCourtRequest
 
     /**
      * Validation rules for updating a court (deny by default).
+     * Null-safe so Scribe can read the rules while no user is logged in.
      */
     public function rules(): array
     {
@@ -29,7 +30,7 @@ class UpdateCourtRequest extends BaseCourtRequest
         ];
 
         // Only the broad ability lifts the restriction (managers)
-        if ($this->user()->tokenCan(Abilities::UpdateCourt)) {
+        if ($this->user()?->tokenCan(Abilities::UpdateCourt)) {
             $rules['data.relationships.author.data.id'] = 'sometimes|integer|exists:users,id';
         }
 

@@ -10,13 +10,22 @@ use App\Http\Resources\V1\UserResource;
 use App\Models\User;
 
 /**
- * User management for managers: list, create, show, replace, update and delete users.
+ * @group Users
+ *
+ * Manage users (managers only): list, create, show, replace, update and delete.
  */
 class UserController extends APIController
 {
     /**
-     * GET /api/v1/users
-     * Lists every user (not only authors), with the filters and sorting from the URL.
+     * List users
+     *
+     * Returns a paginated list of every user, not only authors.
+     *
+     * @queryParam name string Filter by name. Use * as a wildcard. Example: *juan*
+     * @queryParam email string Filter by email. Example: *@example.com
+     * @queryParam sort string Sort by name, email, createdAt or updatedAt. Prefix with - for descending. Example: -createdAt
+     * @queryParam include string Include related data. Example: courts
+     * @queryParam page integer The page number. Example: 1
      */
     public function index(AuthorFilter $filters)
     {
@@ -26,8 +35,9 @@ class UserController extends APIController
     }
 
     /**
-     * POST /api/v1/users
-     * Creates a user (needs the user:create ability).
+     * Create a user
+     *
+     * Needs the user:create ability (managers only).
      */
     public function store(StoreUserRequest $request)
     {
@@ -39,8 +49,9 @@ class UserController extends APIController
     }
 
     /**
-     * GET /api/v1/users/{user}
-     * Shows one user. ?include=courts also loads the user's courts.
+     * Show a user
+     *
+     * Use ?include=courts to also load the user's courts.
      */
     public function show(User $user)
     {
@@ -52,7 +63,8 @@ class UserController extends APIController
     }
 
     /**
-     * PATCH /api/v1/users/{user}
+     * Update a user
+     *
      * Updates only the fields that were sent (needs user:update).
      */
     public function update(UpdateUserRequest $request, User $user)
@@ -67,7 +79,8 @@ class UserController extends APIController
     }
 
     /**
-     * PUT /api/v1/users/{user}
+     * Replace a user
+     *
      * Replaces the whole user: every field is required (needs user:replace).
      */
     public function replace(ReplaceUserRequest $request, User $user)
@@ -82,8 +95,9 @@ class UserController extends APIController
     }
 
     /**
-     * DELETE /api/v1/users/{user}
-     * Deletes the user (needs user:delete).
+     * Delete a user
+     *
+     * Needs the user:delete ability (managers only).
      */
     public function destroy(User $user)
     {
